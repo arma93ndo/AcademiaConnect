@@ -1,0 +1,23 @@
+﻿@model AcademiaConnect.Models.ViewModels.CourseDetailsViewModel
+@{
+    ViewData["Title"] = "Course's details";
+}
+
+<h1>Course's details</h1>
+<hr />
+
+<dl class="row">
+    <dt class="col-sm-3">Title</dt>
+    <dd class="col-sm-9">@Model.Title</dd>
+
+    <dt class="col-sm-3">Credits</dt>
+    <dd class="col-sm-9">@Model.Credits</dd>
+
+    <dt class="col-sm-3">Taught by</dt>
+    <dd class="col-sm-9">@Model.InstructorName</dd>
+
+    <div class="mt-3">
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning btn-sm">Edit</a>
+        <a asp-action="Index" class="btn btn-secondary btn-sm">Go back</a>
+    </div>
+</dl>

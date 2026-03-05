@@ -1,0 +1,34 @@
+﻿@model AcademiaConnect.Models.ViewModels.CourseEditViewModel
+@{
+    ViewData["Title"] = "Edit course";
+}
+
+<h1>Edit course</h1>
+<hr />
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="@Model.CourseCreateVM.Title" class="form-label"></label>
+        <input asp-for="@Model.CourseCreateVM.Title" class="form-control" placeholder="Course's title" />
+        <span asp-validation-for="@Model.CourseCreateVM.Title" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="@Model.CourseCreateVM.Credits" class="form-label"></label>
+        <input asp-for="@Model.CourseCreateVM.Credits" class="form-control" placeholder="Course's amount of credits" />
+        <span asp-validation-for="@Model.CourseCreateVM.Credits" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="@Model.CourseCreateVM.InstructorId" class="form-label"></label>
+        <select asp-for="@Model.CourseCreateVM.InstructorId" asp-items="@Model.CourseCreateVM.InstructorsList" class="form-control">
+            <option value="">-- Select an instructor --</option>
+        </select>
+        <span asp-validation-for="@Model.CourseCreateVM.InstructorId" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a asp-action="Index" class="btn btn-secondary">Go Back</a>
+</form>

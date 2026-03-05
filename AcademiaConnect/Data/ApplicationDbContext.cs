@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using AcademiaConnect.Models;
 
 namespace AcademiaConnect.Data
 {
@@ -8,5 +9,7 @@ namespace AcademiaConnect.Data
         { }
 
         // Aquí abajo irán los DBSets utilizados por la BBDD.
+        public DbSet<Course> Courses { get; set; }
+        public DbSet<Instructor> Instructors { get; set; }
     }
 }

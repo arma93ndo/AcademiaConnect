@@ -1,0 +1,24 @@
+﻿@model AcademiaConnect.Models.Instructor
+@{
+    ViewData["Title"] = "Remove Instructor";
+}
+
+<h1 class="text-center">Remove Instructor</h1>
+<h3 class="text-center">Are you sure you want to remove this Instructor?</h3>
+<hr />
+
+<dl class="row">
+    <dt class="col-sm-3">Name</dt>
+    <dd class="col-sm-9">@Model.Name</dd>
+
+    <dt class="col-sm-3">Specialty</dt>
+    <dd class="col-sm-9">@Model.Specialty</dd>
+
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="Id"/>
+        <button type="submit" class="btn btn-danger">Remove</button>
+        <a asp-action="Index" class="btn btn-secondary">Go Back</a>
+    </form>
+</dl>
+
+
